@@ -1,0 +1,322 @@
+/* -------------------------------------------------------------------------
+   Flow Mode - isolated styles (touch-first, no hover rules)
+   ------------------------------------------------------------------------- */
+
+/* Toggle in the free cell of row 2 ("key roman roman flowtoggle") */
+#flowtoggle {
+    grid-area: flowtoggle;
+    align-self: center;
+    justify-self: center;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 48px;
+    margin: 0;
+    padding: 8px 18px;
+    background-color: #ffffff;
+    color: var(--colBack);
+    border: 4px solid var(--colBack);
+    border-radius: 999px;
+    font-family: 'Kodchasan', sans-serif;
+    font-size: 18px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+#flowtoggle .flow-toggle-label {
+    margin: 0;
+    padding: 0;
+}
+
+#flowtoggle .flow-switch {
+    position: relative;
+    display: inline-block;
+    flex: 0 0 auto;
+    width: 46px;
+    height: 26px;
+    margin: 0;
+    padding: 0;
+    border-radius: 999px;
+    background-color: #c8c8c8;
+    transition: background-color 120ms ease;
+}
+
+#flowtoggle .flow-switch::after {
+    content: "";
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 20px;
+    height: 20px;
+    margin: 0;
+    padding: 0;
+    border-radius: 50%;
+    background-color: #ffffff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    transition: transform 120ms ease;
+}
+
+#flowtoggle[aria-checked="true"] {
+    background-color: #ffe2a8;
+}
+
+#flowtoggle[aria-checked="true"] .flow-switch {
+    background-color: #e07a00;
+}
+
+#flowtoggle[aria-checked="true"] .flow-switch::after {
+    transform: translateX(20px);
+}
+
+#flowtoggle:active {
+    transform: scale(0.98);
+}
+
+/* Chord card states (only inside the two palettes) */
+.grid_chords1 .chords.flow-selected,
+.grid_chords2 .chords.flow-selected {
+    background-color: #ff8a2a;
+    color: #151515;
+    box-shadow: 0 0 0 4px var(--colBack), 0 8px 18px rgba(0, 0, 0, 0.35);
+    transform: scale(1.06);
+    z-index: 4;
+}
+
+.grid_chords1 .chords.flow-primary,
+.grid_chords2 .chords.flow-primary {
+    box-shadow: 0 0 0 4px #ffb361, 0 0 14px rgba(255, 179, 97, 0.8);
+    z-index: 3;
+}
+
+.grid_chords1 .chords.flow-secondary,
+.grid_chords2 .chords.flow-secondary {
+    box-shadow: 0 0 0 4px #7ed6ff, 0 0 14px rgba(126, 214, 255, 0.8);
+    z-index: 3;
+}
+
+.grid_chords1 .chords.flow-dimmed,
+.grid_chords2 .chords.flow-dimmed {
+    opacity: 0.28;
+    box-shadow: none;
+}
+
+body.flow-on .grid_chords1 .chords,
+body.flow-on .grid_chords2 .chords {
+    transition: opacity 120ms ease, box-shadow 120ms ease;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* neutralize the pre-existing desktop hover effect while in Flow Mode */
+body.flow-on .grid_chords1 .chords:hover,
+body.flow-on .grid_chords2 .chords:hover {
+    transform: none;
+    color: #ffffff;
+}
+
+body.flow-on .grid_chords1 .chords.flow-selected:hover,
+body.flow-on .grid_chords2 .chords.flow-selected:hover {
+    color: #151515;
+    transform: scale(1.06);
+}
+
+/* Fixed inspection bar (not overlapping the grid: body gets bottom padding) */
+#flowbar[hidden] {
+    display: none;
+}
+
+#flowbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 1000;
+    box-sizing: border-box;
+    background-color: #ffffff;
+    color: var(--colBack);
+    border-top: 5px solid var(--colBack);
+    box-shadow: 0 -6px 18px rgba(0, 0, 0, 0.22);
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom, 0px));
+    font-family: 'Kodchasan', sans-serif;
+}
+
+body.flow-on {
+    padding-bottom: 220px;
+}
+
+.flow-bar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+}
+
+.flow-active {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+    margin: 0;
+    padding: 0;
+}
+
+.flow-active-labels {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+}
+
+.flow-caption {
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: #777777;
+}
+
+.flow-active-roman {
+    margin: 0;
+    padding: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.flow-active-chord {
+    margin: 0;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 600;
+}
+
+.flow-action {
+    min-height: 44px;
+    margin: 0;
+    padding: 8px 18px;
+    background-color: #ffffff;
+    color: var(--colBack);
+    border: 3px solid var(--colBack);
+    border-radius: 12px;
+    font-family: 'Kodchasan', sans-serif;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.flow-action:disabled {
+    opacity: 0.4;
+}
+
+.flow-action:active:not(:disabled) {
+    background-color: #ffe2a8;
+}
+
+#flow-play {
+    background-color: #ffb361;
+    color: #151515;
+}
+
+.flow-groups {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 0;
+    padding: 0;
+}
+
+.flow-group {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 260px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.flow-group-title {
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: #666666;
+    white-space: nowrap;
+}
+
+.flow-chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    min-width: 0;
+    min-height: 48px;
+    margin: 0;
+    padding: 2px;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+}
+
+.flow-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+    min-height: 44px;
+    margin: 0;
+    padding: 6px 14px;
+    background-color: #ffffff;
+    color: var(--colBack);
+    border: 3px solid var(--colBack);
+    border-radius: 12px;
+    font-family: 'Kodchasan', sans-serif;
+    font-size: 16px;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.flow-chip:active {
+    transform: scale(0.97);
+}
+
+.flow-chip-primary {
+    background-color: #ffe2a8;
+}
+
+.flow-chip-secondary {
+    background-color: #dcf3ff;
+}
+
+.flow-chip-slash {
+    background-color: #f1ebff;
+}
+
+.flow-chip-roman {
+    margin: 0;
+    padding: 0;
+    font-weight: 700;
+}
+
+.flow-chip-chord {
+    margin: 0;
+    padding: 0;
+    font-weight: 500;
+}
+
+.flow-empty {
+    margin: 0;
+    padding: 0;
+    font-size: 15px;
+    font-style: italic;
+    color: #888888;
+}

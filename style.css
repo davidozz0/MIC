@@ -38,14 +38,6 @@ body {
 }
 
 
-.grid_title {
-    border: var(--colBack) solid 5px;  
-    background-color: white;
-    padding: 10px;
-    font-size: 24px;
-    text-align: center;
-}
-
 #keyselector {
     grid-area: key;
     align-self: center;

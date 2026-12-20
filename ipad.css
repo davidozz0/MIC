@@ -1,0 +1,461 @@
+/* -------------------------------------------------------------------------
+   iPad Air 5 (2022) landscape - CSS viewport 1180 x 820
+   Compact no-scroll layout for widths 1000..1300 px.
+   Loaded last so it overrides the desktop grid only in this range.
+   ------------------------------------------------------------------------- */
+
+@media (min-width: 1000px) and (max-width: 1300px) {
+
+    html, body {
+        min-width: 0;
+        padding: 0;
+    }
+
+    .grid_supergrid {
+        box-sizing: border-box;
+        width: 100%;
+        height: calc(100vh - 10px);
+        padding: 4px 6px;
+        grid-template-columns: 112px 300px 272px minmax(0, 1fr);
+        grid-template-rows: 46px minmax(0, 1fr) 50px 140px 160px;
+        column-gap: 4px;
+        row-gap: 4px;
+        grid-template-areas:
+            "key roman roman flowtoggle"
+            "modes chords1 chords1 chords2"
+            "buttons buttons buttons2 buttons2"
+            "keyboard keyboard keyboard keyboard"
+            "cadence cadence cadence rechtsunten";
+        overflow: hidden;
+    }
+
+    /* ---- top row: key, roman numerals, flow toggle ---- */
+    #keyselector {
+        padding: 0 0 0 4px;
+    }
+
+    #keyselector > p {
+        margin: 0 4px 0 0;
+        font-size: 14px;
+    }
+
+    #keyselect {
+        width: 58px;
+        height: 34px;
+        padding: 2px 4px;
+        font-size: 13px;
+        border-width: 3px;
+        background-position-y: 4px;
+    }
+
+    .grid_roman > p {
+        box-sizing: border-box;
+        width: 36px;
+        height: 32px;
+        padding: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-width: 3px;
+        border-radius: 5px;
+        font-size: 17px;
+        line-height: 1;
+    }
+
+    #flowtoggle {
+        justify-self: end;
+        min-height: 38px;
+        margin: 0;
+        padding: 4px 14px;
+        gap: 8px;
+        font-size: 15px;
+        border-width: 3px;
+    }
+
+    #flowtoggle .flow-switch {
+        width: 40px;
+        height: 22px;
+    }
+
+    #flowtoggle .flow-switch::after {
+        width: 16px;
+        height: 16px;
+        top: 3px;
+        left: 3px;
+    }
+
+    #flowtoggle[aria-checked="true"] .flow-switch::after {
+        transform: translateX(18px);
+    }
+
+    /* ---- main row: modes / chord grid / other chords ---- */
+    .grid_modes {
+        height: 100%;
+        padding: 2px 4px;
+        font-size: 13px;
+        justify-content: space-between;
+    }
+
+    .grid_modes > div {
+        display: flex;
+        align-items: center;
+        padding: 0 2px;
+        white-space: nowrap;
+    }
+
+    .grid_modes .fa-angle-right {
+        display: none;
+    }
+
+    .grid_modes > div.color > span {
+        padding: 1px 3px;
+    }
+
+    .grid_chords1 {
+        height: 100%;
+        min-height: 0;
+        padding: 2px;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        grid-template-rows: repeat(7, minmax(0, 1fr));
+    }
+
+    .grid_chords1 > div {
+        margin: 3px;
+        padding: 2px;
+        min-width: 0;
+        min-height: 0;
+        font-size: 15px;
+        border-radius: 6px;
+        overflow: hidden;
+    }
+
+    .grid_chords1 hr.gridhr {
+        left: 8px;
+        width: calc(100% - 16px);
+        border-top-width: 3px;
+        border-bottom-width: 3px;
+    }
+
+    .grid_chords2 {
+        height: 100%;
+        min-height: 0;
+        padding: 2px 4px;
+        font-size: 16px;
+        overflow: hidden;
+    }
+
+    .grid_chords2 > div {
+        padding: 2px 4px;
+    }
+
+    .grid_chords2 > div:not([id]) {
+        font-size: 16px;
+        font-weight: 600;
+        padding: 2px 4px 0;
+    }
+
+    .grid_chords2 > div:nth-child(3),
+    .grid_chords2 > div:nth-child(5) {
+        margin-top: 8px;
+    }
+
+    #secdomlist, #auglist, #dimlist {
+        gap: 4px;
+        padding: 4px;
+    }
+
+    .grid_chords2 > div > div {
+        box-sizing: border-box;
+        width: 66px;
+        height: 68px;
+        margin: 0;
+        padding: 2px;
+        font-size: 15px;
+        border-radius: 6px;
+        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    /* ---- controls row ---- */
+    .grid_buttons {
+        display: flex;
+        align-items: center;
+        height: 100%;
+        padding: 0 4px;
+        overflow: hidden;
+    }
+
+    .grid_buttons br {
+        display: none;
+    }
+
+    .grid_buttons > button {
+        height: 36px;
+        margin: 0 4px 0 0;
+        padding: 4px 8px;
+        font-size: 13px;
+        border-width: 3px;
+        transform: none;
+        white-space: nowrap;
+    }
+
+    #playbutton {
+        width: auto;
+        min-width: 100px;
+    }
+
+    #clearbutton {
+        min-width: 78px;
+    }
+
+    #trashbutton {
+        width: 38px;
+        margin-right: 6px;
+        padding: 0;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        transform: none;
+    }
+
+    #trashbutton .trash {
+        transform: scale(1.1);
+    }
+
+    #loopcontainer {
+        position: static;
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        margin: 0;
+        padding: 0;
+    }
+
+    #loopNr {
+        width: 50px;
+        height: 36px;
+        padding: 2px 4px;
+        font-size: 13px;
+        border-width: 3px;
+    }
+
+    #barnumber {
+        position: static;
+        top: auto;
+        left: auto;
+        margin: 0;
+        padding: 0;
+        font-size: 12px;
+        white-space: nowrap;
+    }
+
+    .grid_buttons2 {
+        display: grid;
+        grid-template-columns: 1.15fr 1.15fr 0.7fr;
+        align-items: center;
+        height: 100%;
+        padding: 0 10px;
+        overflow: hidden;
+    }
+
+    .grid_buttons2 > div {
+        display: flex;
+        align-items: center;
+        gap: 5px;
+        min-width: 0;
+        margin: 0;
+        padding: 0;
+    }
+
+    .grid_buttons2 p {
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+        white-space: nowrap;
+    }
+
+    #synthmode, #arpmode {
+        flex: 0 0 auto;
+        width: 16px;
+        height: 16px;
+        margin: 0;
+        padding: 0;
+        border-width: 2px;
+    }
+
+    #stype, #arptype {
+        height: 36px;
+        min-width: 0;
+        padding: 2px 24px 2px 6px;
+        font-size: 13px;
+        border-width: 3px;
+        background-position-y: 5px;
+    }
+
+    #stype { width: 138px; }
+    #arptype { width: 138px; }
+
+    #bpm {
+        width: 64px;
+        height: 36px;
+        padding: 2px 4px;
+        font-size: 14px;
+        border-width: 3px;
+    }
+
+    /* ---- keyboard row (full width) ---- */
+    .grid_keyboard {
+        flex-direction: row;
+        align-items: center;
+        gap: 12px;
+        height: 100%;
+        box-sizing: border-box;
+        padding: 4px 12px;
+        border-width: 4px;
+        border-radius: 14px;
+        overflow: hidden;
+    }
+
+    .grid_keyboard h2 {
+        margin: 0;
+        padding: 0;
+        font-size: 16px;
+        white-space: nowrap;
+    }
+
+    #piano {
+        flex: 1 1 auto;
+        width: auto;
+        height: 112px;
+        margin: 0;
+        padding: 0;
+    }
+
+    #piano .white {
+        border-width: 1px 1px 2px;
+        border-radius: 0 0 5px 5px;
+    }
+
+    #piano .black {
+        border-width: 2px;
+    }
+
+    #piano .key-label {
+        bottom: 4px;
+        font-size: 10px;
+    }
+
+    /* ---- bottom row: cadence + sequencer ---- */
+    .grid_cadence,
+    .grid_rechtsunten {
+        min-height: 0;
+        height: 100%;
+        padding: 0 4px;
+        overflow: hidden;
+    }
+
+    .grid_cadence h2,
+    .grid_rechtsunten h2 {
+        margin: 0 0 2px 0;
+        padding: 0;
+        font-size: 16px;
+        line-height: 20px;
+    }
+
+    .grid_cadence br {
+        display: none;
+    }
+
+    #cadence {
+        display: grid;
+        grid-template-columns: repeat(8, minmax(0, 1fr));
+        gap: 5px;
+        width: 100%;
+        padding: 0;
+    }
+
+    #cadence > div {
+        width: auto;
+        height: 104px;
+        margin: 0;
+        padding: 2px;
+        font-size: 15px;
+        border-radius: 12px;
+    }
+
+    #cadence > div.empty,
+    #cadence > div.blocked {
+        border-width: 3px;
+    }
+
+    #cadence i {
+        transform: scale(1.15);
+    }
+
+    #restcontainer {
+        grid-template-columns: 76px minmax(0, 1fr);
+        column-gap: 4px;
+        margin: 0;
+        padding: 0;
+    }
+
+    #instrument {
+        margin: 0;
+        padding: 0;
+    }
+
+    #instrument > div {
+        height: 22px;
+        line-height: 22px;
+        padding: 0;
+        font-size: 12px;
+    }
+
+    #checkboxes {
+        margin: 0;
+        padding: 0;
+    }
+
+    #checkboxes > div {
+        justify-content: space-between;
+        align-items: center;
+        height: 22px;
+        margin: 0 0 2px 0;
+        padding: 0;
+    }
+
+    #checkboxes > div > div {
+        box-sizing: border-box;
+        flex: 0 0 auto;
+        width: 21px;
+        height: 18px;
+        margin: 0;
+        padding: 0;
+        border-width: 2px;
+        border-radius: 3px;
+    }
+
+    #checkboxes .countdivs {
+        width: 6px !important;
+        height: 6px !important;
+        border-width: 1px !important;
+        border-radius: 50% !important;
+        padding: 0 !important;
+    }
+
+    /* ---- flow bar: no page scroll when Flow Mode is on ---- */
+    body.flow-on {
+        padding-bottom: 0;
+    }
+
+    #flowbar {
+        padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
+    }
+
+    .flow-bar-inner {
+        gap: 4px;
+    }
+
+    .flow-chips {
+        min-height: 44px;
+    }
+}

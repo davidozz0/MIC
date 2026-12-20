@@ -13,32 +13,6 @@
     --colBack: rgb(58, 58, 58);
   }
 
-/* color the header */
-.grid_title>h1>span:nth-child(1) { text-shadow: 4px 4px var(--colOne); }
-.grid_title>h1>span:nth-child(2) { text-shadow: 4px 4px var(--colTwo); }
-.grid_title>h1>span:nth-child(3) { text-shadow: 4px 4px var(--colThree); }
-.grid_title>h1>span:nth-child(4) { text-shadow: 4px 4px var(--colFour); }
-.grid_title>h1>span:nth-child(5) { text-shadow: 4px 4px var(--colFive); }
-
-.grid_title>h1>span:nth-child(7) { text-shadow: 4px 4px var(--colSix); }
-.grid_title>h1>span:nth-child(8) { text-shadow: 4px 4px var(--colSeven); }
-.grid_title>h1>span:nth-child(9) { text-shadow: 4px 4px var(--colOne); }
-.grid_title>h1>span:nth-child(10) { text-shadow: 4px 4px var(--colTwo); }
-.grid_title>h1>span:nth-child(11) { text-shadow: 4px 4px var(--colThree); }
-.grid_title>h1>span:nth-child(12) { text-shadow: 4px 4px var(--colFour); }
-.grid_title>h1>span:nth-child(13) { text-shadow: 4px 4px var(--colFive); }
-.grid_title>h1>span:nth-child(14) { text-shadow: 4px 4px var(--colSix); }
-.grid_title>h1>span:nth-child(15) { text-shadow: 4px 4px var(--colSeven); }
-.grid_title>h1>span:nth-child(16) { text-shadow: 4px 4px var(--colOne); }
-.grid_title>h1>span:nth-child(17) { text-shadow: 4px 4px var(--colTwo); }
-
-.grid_title>h1>span:nth-child(19) { text-shadow: 4px 4px var(--colThree); }
-.grid_title>h1>span:nth-child(20) { text-shadow: 4px 4px var(--colFour); }
-.grid_title>h1>span:nth-child(21) { text-shadow: 4px 4px var(--colFive); }
-.grid_title>h1>span:nth-child(22) { text-shadow: 4px 4px var(--colSix); }
-.grid_title>h1>span:nth-child(23) { text-shadow: 4px 4px var(--colSeven); }
-.grid_title>h1>span:nth-child(24) { text-shadow: 4px 4px var(--colOne); }
-
 .grid_roman>p:nth-child(1).color { background-color: var(--colOne)}
 .grid_roman>p:nth-child(2).color { background-color: var(--colTwo)}
 .grid_roman>p:nth-child(3).color { background-color: var(--colThree)}
