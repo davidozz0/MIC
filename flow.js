@@ -87,6 +87,19 @@ function flowCardElementsForNode(nodeKey) {
     .filter(el => el !== null);
 }
 
+// Chord info for a graph node, also when its card is not rendered in the UI
+// (e.g. Secondary Dominants / Augmented / Diminished data kept in the graph
+// after removing their right-column UI). Falls back to the harmony registry.
+function flowNodeInfo(nodeKey) {
+  const node = flowGetMap()[nodeKey];
+  if (!node) return null;
+  for (let i = 0; i < node.cards.length; i++) {
+    const info = getChordInfoById(node.cards[i]);
+    if (info) return info;
+  }
+  return null;
+}
+
 function flowClearCardStyles() {
   document.querySelectorAll(FLOW_CARD_SELECTOR).forEach(el => {
     el.classList.remove('flow-selected', 'flow-primary', 'flow-secondary', 'flow-dimmed');
@@ -113,9 +126,7 @@ function flowResolveSlash(slashString) {
   const bassToken = parts[1];
   const chordNodeKey = FLOW_SLASH_CHORD_ALIASES[rawChordToken] || rawChordToken;
 
-  const baseCard = flowCardForNode(chordNodeKey);
-  if (!baseCard) return null;
-  const baseInfo = getChordInfoById(baseCard.id);
+  const baseInfo = flowNodeInfo(chordNodeKey);
   if (!baseInfo) return null;
 
   // real bass note of the active key/mode, e.g. I/3 in C -> E, in D -> F#,
@@ -208,14 +219,17 @@ function flowRenderBar() {
   }
 
   const addDestinationChip = (destKey, className, container) => {
-    const destCard = flowCardForNode(destKey);
-    const destInfo = destCard ? getChordInfoById(destCard.id) : null;
+    const destInfo = flowNodeInfo(destKey);
     const chip = flowMakeChip(destKey, destInfo ? destInfo.label : '—', className, () => {
       const cardEl = flowCardForNode(destKey);
-      if (!cardEl) return;
-      flowSelectCard(cardEl);
-      const info = getChordInfoById(cardEl.id);
-      if (info) flowPlayNotes(info.notes);
+      if (cardEl) {
+        flowSelectCard(cardEl);
+        const info = getChordInfoById(cardEl.id);
+        if (info) flowPlayNotes(info.notes);
+      } else if (destInfo) {
+        // graph-only chord (card UI removed): still play it from the registry
+        flowPlayNotes(destInfo.notes);
+      }
     });
     container.appendChild(chip);
   };

@@ -23,6 +23,7 @@
   <link rel="stylesheet" href="cadence.css">
   <link rel="stylesheet" href="keyboard.css">
   <link rel="stylesheet" href="flow.css">
+  <link rel="stylesheet" href="progression.css">
   <link rel="stylesheet" href="ipad.css">
   <link rel="stylesheet" href="tapPlace.css">
 
@@ -127,28 +128,9 @@
 
   </div>
 
-  <div class="grid_chords2">
-    <div>Secondary Dominants</div>
-    <div id='secdomlist'>
-      <div draggable='true' class='chords one' id='I7sec'>C7</div>
-      <div draggable='true' class='chords two' id='II7sec'>D7</div>
-      <div draggable='true' class='chords three' id='III7sec'>E7</div>
-      <div draggable='true' class='chords six' id='VI7sec'>A7</div>
-      <div draggable='true' class='chords seven' id='VII7sec'>B7</div>
-    </div>
-    <div>Augmented Chords</div>
-    <div id='auglist'>
-      <div draggable='true' class='chords ten' id='aug1'>Caug</div>
-      <div draggable='true' class='chords ten' id='aug2'>Faug</div>
-      <div draggable='true' class='chords ten' id='aug3'>Daug</div>
-      <div draggable='true' class='chords ten' id='aug4'>Gaug</div>
-    </div>
-    <div>Diminished Chords</div>
-    <div id='dimlist'>
-      <div draggable='true' class='chords eleven' id='dim1'>C°</div>
-      <div draggable='true' class='chords eleven' id='dim2'>F°</div>
-      <div draggable='true' class='chords eleven' id='dim3'>G°</div>
-    </div>
+  <div class="grid_progression">
+    <h2><u>Progression Keyboard View</u></h2>
+    <div id="progressionView" aria-live="polite"></div>
   </div>
 
   <div class="grid_buttons">
@@ -401,6 +383,7 @@
 <script crossorigin src="flowMap.js"></script>
 <script crossorigin src="flow.js"></script>
 <script crossorigin src="tapPlace.js"></script>
+<script crossorigin src="progression.js"></script>
 
 
 </body>

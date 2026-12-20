@@ -6,7 +6,7 @@
 
     grid-template-areas: 
     "key roman roman flowtoggle"
-    "modes chords1 chords1 chords2"
+    "modes chords1 chords1 progression"
     "buttons buttons buttons2 keyboard"
     "cadence cadence rechtsunten keyboard"
 }
@@ -72,9 +72,9 @@
 #bviim7 { grid-row: 6 / 8; } 
 
 
-/* grid for other chords */
-.grid_chords2 {
-    grid-area: chords2;
+/* progression keyboard view (replaces the right chord column) */
+.grid_progression {
+    grid-area: progression;
 }
 
 .grid_buttons {

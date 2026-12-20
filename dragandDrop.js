@@ -91,7 +91,7 @@ function onDragEnd() {
 }
 
 leftChordParentNode.addEventListener('dragstart', onPaletteDragStart);
-rightChordParentNode.addEventListener('dragstart', onPaletteDragStart);
+if (rightChordParentNode) rightChordParentNode.addEventListener('dragstart', onPaletteDragStart);
 cadenceParentNode.addEventListener('dragstart', onCadenceDragStart);
 cadenceParentNode.addEventListener('dragover', onCadenceDragOver);
 cadenceParentNode.addEventListener('drop', onCadenceDrop);

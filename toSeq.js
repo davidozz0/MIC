@@ -3,7 +3,7 @@ let gridChords = document.querySelector('.grid_chords1');
 gridChords.addEventListener('click', playTheChord);
 
 let gridChords2 = document.querySelector('.grid_chords2');
-gridChords2.addEventListener('click', playTheChord);
+if (gridChords2) gridChords2.addEventListener('click', playTheChord);
 
 //plays chord by clicking once
 function playTheChord(e) {

@@ -23,7 +23,7 @@
         row-gap: 4px;
         grid-template-areas:
             "key roman roman flowtoggle"
-            "modes chords1 chords1 chords2"
+            "modes chords1 chords1 progression"
             "buttons buttons buttons2 buttons2"
             "keyboard keyboard keyboard keyboard"
             "cadence cadence cadence rechtsunten";
@@ -137,43 +137,66 @@
         border-bottom-width: 3px;
     }
 
-    .grid_chords2 {
+    /* ---- progression keyboard view (right column) ---- */
+    .grid_progression {
         height: 100%;
         min-height: 0;
         padding: 2px 4px;
-        font-size: 16px;
         overflow: hidden;
     }
 
-    .grid_chords2 > div {
-        padding: 2px 4px;
-    }
-
-    .grid_chords2 > div:not([id]) {
-        font-size: 16px;
-        font-weight: 600;
-        padding: 2px 4px 0;
-    }
-
-    .grid_chords2 > div:nth-child(3),
-    .grid_chords2 > div:nth-child(5) {
-        margin-top: 8px;
-    }
-
-    #secdomlist, #auglist, #dimlist {
-        gap: 4px;
-        padding: 4px;
-    }
-
-    .grid_chords2 > div > div {
-        box-sizing: border-box;
-        width: 66px;
-        height: 68px;
-        margin: 0;
-        padding: 2px;
+    .grid_progression h2 {
+        margin: 0 0 2px 0;
+        padding: 0;
         font-size: 15px;
+        line-height: 18px;
+        white-space: nowrap;
+    }
+
+    #progressionView {
+        gap: 3px;
+        flex: 1 1 auto;
+    }
+
+    .prog-row {
+        gap: 4px;
+        padding: 1px;
+        border-width: 2px;
         border-radius: 6px;
-        box-shadow: 0 3px 6px rgba(0, 0, 0, 0.35);
+    }
+
+    .prog-chord {
+        gap: 1px;
+        padding: 2px 4px;
+        border-width: 2px;
+        border-radius: 6px;
+    }
+
+    .prog-chord-head {
+        gap: 4px;
+    }
+
+    .prog-chord-name {
+        font-size: 13px;
+    }
+
+    .prog-roman {
+        font-size: 11px;
+    }
+
+    .prog-notes {
+        font-size: 10px;
+        line-height: 12px;
+    }
+
+    .prog-mini-svg {
+        height: 34px;
+        margin-top: 1px;
+    }
+
+    .prog-chord-empty {
+        font-size: 12px;
+        min-height: 50px;
     }
 
     /* ---- controls row ---- */
@@ -473,8 +496,49 @@
         margin: 2px;
     }
 
-    body.flow-on .grid_chords2 > div > div {
-        height: 62px;
+    body.flow-on .grid_progression {
+        padding: 1px 4px;
+    }
+
+    body.flow-on .grid_progression h2 {
+        margin-bottom: 1px;
+        font-size: 14px;
+        line-height: 16px;
+    }
+
+    body.flow-on #progressionView {
+        gap: 2px;
+    }
+
+    body.flow-on .prog-row {
+        gap: 3px;
+        padding: 0;
+    }
+
+    body.flow-on .prog-chord {
+        padding: 1px 3px;
+    }
+
+    body.flow-on .prog-chord-name {
+        font-size: 12px;
+    }
+
+    body.flow-on .prog-roman {
+        font-size: 10px;
+    }
+
+    body.flow-on .prog-notes {
+        font-size: 9px;
+        line-height: 10px;
+    }
+
+    body.flow-on .prog-mini-svg {
+        height: 26px;
+        margin-top: 0;
+    }
+
+    body.flow-on .prog-chord-empty {
+        min-height: 42px;
     }
 
     body.flow-on #piano-labels {
