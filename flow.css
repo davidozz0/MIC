@@ -110,16 +110,18 @@ body.flow-on .grid_chords2 .chords {
 }
 
 /* neutralize the pre-existing desktop hover effect while in Flow Mode */
-body.flow-on .grid_chords1 .chords:hover,
-body.flow-on .grid_chords2 .chords:hover {
-    transform: none;
-    color: #ffffff;
-}
+@media (hover: hover) {
+    body.flow-on .grid_chords1 .chords:hover,
+    body.flow-on .grid_chords2 .chords:hover {
+        transform: none;
+        color: #ffffff;
+    }
 
-body.flow-on .grid_chords1 .chords.flow-selected:hover,
-body.flow-on .grid_chords2 .chords.flow-selected:hover {
-    color: #151515;
-    transform: scale(1.06);
+    body.flow-on .grid_chords1 .chords.flow-selected:hover,
+    body.flow-on .grid_chords2 .chords.flow-selected:hover {
+        color: #151515;
+        transform: scale(1.06);
+    }
 }
 
 /* Fixed inspection bar (not overlapping the grid: body gets bottom padding) */

@@ -22,21 +22,23 @@
 .grid_roman>p:nth-child(7).color { background-color: var(--colSeven)}
 
 
-/* color the chords */
-.one:hover { background-color: var(--colOne); }
-.two:hover { background-color: var(--colTwo); }
-.three:hover { background-color: var(--colThree); }
-.four:hover { background-color: var(--colFour); }
-.five:hover { background-color: var(--colFive); }
-.six:hover { background-color: var(--colSix); }
-.seven:hover { background-color: var(--colSeven); }
-.ten:hover {
-    background-color: var(--colTen);
-    color:black;
-}
-.eleven:hover {
-    background-color: var(--colEleven);
-    color: black;
+/* color the chords (hover only on devices with a real hover pointer) */
+@media (hover: hover) {
+    .one:hover { background-color: var(--colOne); }
+    .two:hover { background-color: var(--colTwo); }
+    .three:hover { background-color: var(--colThree); }
+    .four:hover { background-color: var(--colFour); }
+    .five:hover { background-color: var(--colFive); }
+    .six:hover { background-color: var(--colSix); }
+    .seven:hover { background-color: var(--colSeven); }
+    .ten:hover {
+        background-color: var(--colTen);
+        color: black;
+    }
+    .eleven:hover {
+        background-color: var(--colEleven);
+        color: black;
+    }
 }
 
 

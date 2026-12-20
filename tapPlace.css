@@ -5,7 +5,6 @@
 .grid_chords1 .chords.tap-selected,
 .grid_chords2 .chords.tap-selected {
     box-shadow: 0 0 0 4px #4864fd, 0 0 12px rgba(72, 100, 253, 0.55);
-    transform: scale(1.04);
     z-index: 3;
 }
 

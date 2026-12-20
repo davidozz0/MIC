@@ -15,7 +15,8 @@
         box-sizing: border-box;
         width: 100%;
         height: calc(100vh - 10px);
-        padding: 4px 6px;
+        /* extra empty space at the top for the iPad status bar (always visible) */
+        padding: 30px 6px 4px;
         grid-template-columns: 112px 300px 272px minmax(0, 1fr);
         grid-template-rows: 46px minmax(0, 1fr) 50px 140px 160px;
         column-gap: 4px;
