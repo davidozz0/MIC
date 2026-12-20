@@ -21,7 +21,7 @@
   <link rel="stylesheet" href="colors.css">
   <link rel="stylesheet" href="design.css">
   <link rel="stylesheet" href="cadence.css">
-  <link rel="stylesheet" href="text.css">
+  <link rel="stylesheet" href="keyboard.css">
 
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Kodchasan:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
@@ -39,10 +39,6 @@
 <div class="grid_supergrid">
 
   <div class="grid_title">
-    <button id='aboutbutton'><i class="about far fa-user-circle"></i></button>
-    <button id='infobutton'><i class="info fas fa-info-circle"></i></button>
-    <button id='questionbutton'><i class="question far fa-question-circle"></i></button>
-
     <!-- <h1>Modal Interchange Chords</h1> -->
     <h1>
       <span>M</span>
@@ -365,43 +361,9 @@
 
 </div>
 
-<div class="grid_description">
-
-  <div id='howtoText' class='wrappertext'>
-    <h2>How to use</h2>
-    <h3>Chords can be played by clicking on any chord button in the upper section.</h3>
-    <h3>All Modal Interchange Chords of the root '<span id="infoRoot">C</span>' are displayed on the upper left site of the page,
-      while the chords on the right side are other groups of chords related to <span id="infoKeyIonianHowto">C Ionian</span>, e.g. secondary dominants, augmented and diminished chords.</h3>
-    <h3>Use the Key selector to transpose the whole page, the chords already placed in the progression and the playback to another key.</h3>
-    <h3>Drag chords on marked frames on the bottom left side of the page and create a chord progression.</h3>
-    <h3>Press 'space' to start and stop the loop. Press 'c' to remove all the chords. 
-        Drag chords from the chord progression to the trash can to remove individual chords.
-    </h3>
-    <h3>The synth mode and the arpeggiator mode can be activated by clicking on the corresponding buttons. While activated, you can choose
-        between different synths and arpeggiator types.
-    </h3>
-    <h3>With the sequencer you can control the rhythm of the kick, the snare, the chord and the bass note of the chord.</h3>
-    <h3>Have Fun!</h3>
-  </div>
-
-  <div id='whatText' class='wrappertext invisible'>
-    <h2>What are Modal Interchange Chords?</h2>
-    <h3>Modal Interchange Chords, also called Borrowed Chords, are chords that are deduced from church modes with the same root as the initial key.</h3>
-    <h3>They can be used to increase the tension of chord progressions and make them more interesting.</h3>
-    <h3>E.g., you have the following common chord progression in <span id="infoKeyIonianWhat">C Ionian</span>: <span id="infoProgression">CMaj7 Amin7 FMaj7 G7</span>. By swapping <span id="infoIV">FMaj7</span> with <span id="infoBVI">AbMaj7</span> from Aeolian and <span id="infoV">G7</span> with <span id="infoBVII">Bb7</span> from Aeolian, 
-        the progression can be made more interesting.</h3>
-    <h3>Also, secondary dominants that lead to chords of the <span id="infoKeyMajor">C Major</span> scale or symmetric chords like augmented and diminished chords can be used to increase the tension of the chord progression</h3>
-  </div>
-
-  <div id='aboutText' class='wrappertext invisible'>
-    <h2>Taric Lallai made this.</h2>
-    <br>
-    <h3> Modal Interchange Chords was developed using Tone.js</h3>
-    <h3> It was created to help musicians with a fundamental understanding of music theory to visualize and explore the
-         concept of modal interchange chords.</h3>
-    <h3> For comments or suggestions please contact me by e-mail: lallai.taric@gmail.com</h3>
-    <h3> Have Fun!</h3>
-
+<div class="grid_keyboard">
+  <h2><u>Keyboard</u></h2>
+  <div id="piano"></div>
 </div>
 
 <!-- supergrid end -->
@@ -423,7 +385,6 @@
         crossorigin="anonymous"></script>
 
 <script crossorigin src="arrays.js"></script>
-<script crossorigin src="text.js"></script>
 <script crossorigin src="chords.js"></script>
 <script crossorigin src="harmony.js"></script>
 <script crossorigin src="controls.js"></script>
@@ -433,6 +394,7 @@
 <script crossorigin src="newtime.js"></script>
 <script crossorigin src="master.js"></script>
 <script crossorigin src="repeat.js"></script>
+<script crossorigin src="keyboard.js"></script>
 
 
 </body>

@@ -231,23 +231,6 @@ function updateHarmonyUI(key) {
   document.querySelectorAll('.grid_modes > div > span').forEach((span, i) => {
     if (MODE_NAMES[i]) span.textContent = key.name + ' ' + MODE_NAMES[i];
   });
-
-  // help texts
-  const setText = (id, text) => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = text;
-  };
-  const labelOf = id => CHORD_INFO_BY_ID[id].label;
-
-  setText('infoRoot', key.name);
-  setText('infoKeyIonianHowto', key.name + ' Ionian');
-  setText('infoKeyIonianWhat', key.name + ' Ionian');
-  setText('infoKeyMajor', key.name + ' Major');
-  setText('infoProgression', [labelOf('IM7'), labelOf('vim7'), labelOf('IVM7'), labelOf('V7')].join(' '));
-  setText('infoIV', labelOf('IVM7'));
-  setText('infoBVI', labelOf('bVIM7'));
-  setText('infoV', labelOf('V7'));
-  setText('infoBVII', labelOf('bVII7'));
 }
 
 function applyKey(keyName) {

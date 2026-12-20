@@ -8,8 +8,8 @@
     "title title title title"
     ". roman roman ."
     "modes chords1 chords1 chords2"
-    "buttons buttons buttons2 description"
-    "cadence cadence rechtsunten description"
+    "buttons buttons buttons2 keyboard"
+    "cadence cadence rechtsunten keyboard"
 }
 
 
@@ -112,8 +112,8 @@
     grid-area: rechtsunten;
 }  
 
-.grid_description {
-    grid-area: description;
+.grid_keyboard {
+    grid-area: keyboard;
     border-radius: 20px;
     border: 5px solid var(--colBack);
 }
