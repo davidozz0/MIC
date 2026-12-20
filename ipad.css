@@ -145,14 +145,6 @@
         overflow: hidden;
     }
 
-    .grid_progression h2 {
-        margin: 0 0 2px 0;
-        padding: 0;
-        font-size: 15px;
-        line-height: 18px;
-        white-space: nowrap;
-    }
-
     #progressionView {
         gap: 3px;
         flex: 1 1 auto;
@@ -498,12 +490,6 @@
 
     body.flow-on .grid_progression {
         padding: 1px 4px;
-    }
-
-    body.flow-on .grid_progression h2 {
-        margin-bottom: 1px;
-        font-size: 14px;
-        line-height: 16px;
     }
 
     body.flow-on #progressionView {
