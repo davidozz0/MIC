@@ -131,6 +131,8 @@ function repeat(time) {
         const chordInfo = getChordInfo(chordName);
 
         if(chordInfo) {
+            highlightChordNotes(chordInfo.notes);
+
             let note;
             let selArpType = arpTypeId.options[arpTypeId.selectedIndex].text;
 

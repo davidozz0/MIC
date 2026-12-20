@@ -6,7 +6,7 @@
 
     grid-template-areas: 
     "title title title title"
-    ". roman roman ."
+    "key roman roman ."
     "modes chords1 chords1 chords2"
     "buttons buttons buttons2 keyboard"
     "cadence cadence rechtsunten keyboard"

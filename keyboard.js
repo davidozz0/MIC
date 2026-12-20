@@ -60,3 +60,48 @@ function buildKeyboard(container, startMidi, endMidi) {
 }
 
 buildKeyboard(document.getElementById('piano'), PIANO_START_MIDI, PIANO_END_MIDI);
+
+// ---------------------------------------------------------------------------
+// Chord highlighting
+// ---------------------------------------------------------------------------
+
+let highlightedKeyboardKey = '';
+
+function keyboardNoteToMidi(note) {
+    try {
+        const parsed = parseNote(note);
+        return (parsed.octave + 1) * 12 + parsed.pc;
+    } catch (err) {
+        return null;
+    }
+}
+
+function clearKeyboardHighlight() {
+    document.querySelectorAll('#piano .piano-key.active').forEach(el => {
+        el.classList.remove('active');
+    });
+    highlightedKeyboardKey = '';
+}
+
+// Color the keys of the given chord (array of note names, e.g. ["C3","E3","G3","B3"]).
+// The previous highlight is replaced; calling it again with the same chord is a no-op.
+function highlightChordNotes(notes) {
+    if (!notes || !notes.length) return;
+
+    const midis = notes
+        .map(keyboardNoteToMidi)
+        .filter(midi => midi !== null)
+        .sort((a, b) => a - b);
+
+    const key = midis.join(',');
+    if (key === highlightedKeyboardKey) return;
+
+    clearKeyboardHighlight();
+
+    midis.forEach(midi => {
+        const keyEl = document.querySelector(`#piano .piano-key[data-midi="${midi}"]`);
+        if (keyEl) keyEl.classList.add('active');
+    });
+
+    highlightedKeyboardKey = key;
+}

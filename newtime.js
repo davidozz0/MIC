@@ -79,6 +79,8 @@ function playPiano(chordName, time) {
   const notes = getChordNotes(chordName);
   if(!notes) return;
 
+  highlightChordNotes(notes);
+
   let containsActivated = synthmode.classList.contains('activated');
   if(containsActivated) synth.triggerAttackRelease(notes, '4n', time);
   else sampler.triggerAttackRelease(notes, '4n', time);

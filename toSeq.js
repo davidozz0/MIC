@@ -15,6 +15,8 @@ function playTheChord(e) {
     const notes = getChordNotes(chordEl.textContent);
     if(!notes) return;
 
+    highlightChordNotes(notes);
+
     if(synthmode.classList.contains('activated')) synth.triggerAttackRelease(notes, 1);
     else sampler.triggerAttackRelease(notes, 1);
 }

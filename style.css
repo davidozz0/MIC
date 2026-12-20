@@ -39,7 +39,6 @@ body {
 
 
 .grid_title {
-    position: relative;
     border: var(--colBack) solid 5px;  
     background-color: white;
     padding: 10px;
@@ -48,14 +47,12 @@ body {
 }
 
 #keyselector {
-    position: absolute;
-    left: 25px;
-    top: 50%;
-    transform: translateY(-50%);
+    grid-area: key;
+    align-self: center;
     display: flex;
     align-items: center;
     margin: 0;
-    padding: 0;
+    padding: 0 0 0 20px;
 }
 
 #keyselector > p {
@@ -133,6 +130,11 @@ body {
 .grid_chords2 {
     background-color: white;
     font-size: 24px;
+}
+
+.grid_chords2 > div {
+    padding-top: 4px;
+    padding-bottom: 4px;
 }
 
 #secdomlist, #auglist, #dimlist {
