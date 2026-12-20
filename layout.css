@@ -93,7 +93,7 @@
     grid-area: buttons2;
 
     display: grid;
-    grid-template-columns: 0.8fr 1.1fr 1.1fr 0.8fr;
+    grid-template-columns: 1fr 1fr 1fr;
     align-items: start;
 }
 

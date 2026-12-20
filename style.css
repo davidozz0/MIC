@@ -39,11 +39,34 @@ body {
 
 
 .grid_title {
+    position: relative;
     border: var(--colBack) solid 5px;  
     background-color: white;
     padding: 10px;
     font-size: 24px;
     text-align: center;
+}
+
+#keyselector {
+    position: absolute;
+    left: 25px;
+    top: 50%;
+    transform: translateY(-50%);
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+
+#keyselector > p {
+    margin: 0 8px 0 0;
+    padding: 0;
+    font-size: 22px;
+    font-weight: 500;
+}
+
+#keyselector > select {
+    margin: 0;
 }
 
 .grid_modes {
