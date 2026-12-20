@@ -141,32 +141,21 @@ function flowMakeEmptyPlaceholder(text) {
 }
 
 function flowRenderBar() {
-  const romanEl = document.getElementById('flow-active-roman');
-  const chordEl = document.getElementById('flow-active-chord');
   const primaryEl = document.getElementById('flow-primary');
   const secondaryEl = document.getElementById('flow-secondary');
   const slashEl = document.getElementById('flow-slash');
-  const playBtn = document.getElementById('flow-play');
-  const resetBtn = document.getElementById('flow-reset');
-  if (!romanEl || !chordEl || !primaryEl || !secondaryEl || !slashEl || !playBtn || !resetBtn) return;
+  if (!primaryEl || !secondaryEl || !slashEl) return;
 
   primaryEl.innerHTML = '';
   secondaryEl.innerHTML = '';
   slashEl.innerHTML = '';
 
   if (!flowSelectedCard) {
-    romanEl.textContent = '—';
-    chordEl.textContent = 'Tap a chord to explore its harmonic transitions';
-    playBtn.disabled = true;
-    resetBtn.disabled = true;
+    primaryEl.appendChild(flowMakeEmptyPlaceholder('Tap a chord'));
+    secondaryEl.appendChild(flowMakeEmptyPlaceholder('—'));
+    slashEl.appendChild(flowMakeEmptyPlaceholder('—'));
     return;
   }
-
-  const activeInfo = getChordInfoById(flowSelectedCard.id);
-  romanEl.textContent = flowSelectedNode || '—';
-  chordEl.textContent = activeInfo ? activeInfo.label : flowSelectedCard.textContent;
-  playBtn.disabled = false;
-  resetBtn.disabled = false;
 
   const node = flowSelectedNode ? FLOW_MAP[flowSelectedNode] : null;
   if (!node) {
@@ -237,19 +226,6 @@ function flowSelectCard(cardEl) {
   flowRenderBar();
 }
 
-function flowResetSelection() {
-  flowClearCardStyles();
-  flowSelectedCard = null;
-  flowSelectedNode = null;
-  if (flowModeOn) flowRenderBar();
-}
-
-function flowPlayActiveChord() {
-  if (!flowSelectedCard) return;
-  const info = getChordInfoById(flowSelectedCard.id);
-  if (info) flowPlayNotes(info.notes);
-}
-
 function flowSetMode(enabled) {
   flowModeOn = !!enabled;
   document.body.classList.toggle('flow-on', flowModeOn);
@@ -274,12 +250,6 @@ function flowInit() {
   if (toggle) {
     toggle.addEventListener('click', () => flowSetMode(!flowModeOn));
   }
-
-  const playBtn = document.getElementById('flow-play');
-  if (playBtn) playBtn.addEventListener('click', flowPlayActiveChord);
-
-  const resetBtn = document.getElementById('flow-reset');
-  if (resetBtn) resetBtn.addEventListener('click', flowResetSelection);
 
   // keep the inspection bar labels aligned with the selected key
   const keySelect = document.getElementById('keyselect');

@@ -442,17 +442,38 @@
         padding: 0 !important;
     }
 
-    /* ---- flow bar: no page scroll when Flow Mode is on ---- */
+    /* ---- flow bar: reserve space, no scroll and no overlap ---- */
     body.flow-on {
         padding-bottom: 0;
+    }
+
+    body.flow-on .grid_supergrid {
+        height: calc(100vh - 10px - 122px);
+        grid-template-rows: 44px minmax(0, 1fr) 46px 104px 138px;
+    }
+
+    body.flow-on .grid_chords1 > div {
+        margin: 2px;
+    }
+
+    body.flow-on .grid_chords2 > div > div {
+        height: 62px;
+    }
+
+    body.flow-on #piano {
+        height: 78px;
     }
 
     #flowbar {
         padding: 6px 12px calc(6px + env(safe-area-inset-bottom, 0px));
     }
 
-    .flow-bar-inner {
+    .flow-groups {
         gap: 4px;
+    }
+
+    .flow-row-top {
+        gap: 4px 14px;
     }
 
     .flow-chips {

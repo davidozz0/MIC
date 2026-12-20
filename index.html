@@ -24,6 +24,7 @@
   <link rel="stylesheet" href="keyboard.css">
   <link rel="stylesheet" href="flow.css">
   <link rel="stylesheet" href="ipad.css">
+  <link rel="stylesheet" href="tapPlace.css">
 
   <link rel="preconnect" href="https://fonts.gstatic.com">
   <link href="https://fonts.googleapis.com/css2?family=Kodchasan:ital,wght@0,200;0,300;0,400;0,500;0,600;0,700;1,200;1,300;1,400;1,500;1,600;1,700&display=swap"
@@ -341,27 +342,22 @@
 
 <div id="flowbar" class="flow-bar" hidden aria-live="polite">
   <div class="flow-bar-inner">
-    <div class="flow-active">
-      <div class="flow-active-labels">
-        <span class="flow-caption">Active degree</span>
-        <span id="flow-active-roman" class="flow-active-roman">&mdash;</span>
-        <span id="flow-active-chord" class="flow-active-chord">Tap a chord to explore its harmonic transitions</span>
-      </div>
-      <button id="flow-play" type="button" class="flow-action" disabled>Play</button>
-      <button id="flow-reset" type="button" class="flow-action" disabled>Reset style</button>
-    </div>
     <div class="flow-groups">
-      <div class="flow-group">
-        <span class="flow-group-title">Primary</span>
-        <div id="flow-primary" class="flow-chips"></div>
+      <div class="flow-row flow-row-top">
+        <div class="flow-group flow-group-primary">
+          <span class="flow-group-title">Primary</span>
+          <div id="flow-primary" class="flow-chips"></div>
+        </div>
+        <div class="flow-group flow-group-slash">
+          <span class="flow-group-title">Slash bass</span>
+          <div id="flow-slash" class="flow-chips"></div>
+        </div>
       </div>
-      <div class="flow-group">
-        <span class="flow-group-title">Secondary</span>
-        <div id="flow-secondary" class="flow-chips"></div>
-      </div>
-      <div class="flow-group">
-        <span class="flow-group-title">Slash bass</span>
-        <div id="flow-slash" class="flow-chips"></div>
+      <div class="flow-row flow-row-bottom">
+        <div class="flow-group flow-group-secondary">
+          <span class="flow-group-title">Secondary</span>
+          <div id="flow-secondary" class="flow-chips"></div>
+        </div>
       </div>
     </div>
   </div>
@@ -395,6 +391,7 @@
 <script crossorigin src="keyboard.js"></script>
 <script crossorigin src="flowMap.js"></script>
 <script crossorigin src="flow.js"></script>
+<script crossorigin src="tapPlace.js"></script>
 
 
 </body>
