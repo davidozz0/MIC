@@ -93,19 +93,14 @@
     grid-area: buttons2;
 
     display: grid;
-    grid-template-columns: 1fr 1fr 1fr;
-    grid-template-areas: 
-    "synth arp time";
+    grid-template-columns: 0.8fr 1.1fr 1.1fr 0.8fr;
+    align-items: start;
 }
 
 .p_inline {
     display: inline-block;
     padding: auto;
 }
-
-#stype { grid-area: synth;}
-#arptype { grid-area: arp;}
-#bpm { grid-area: time;}
 
 
 

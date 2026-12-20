@@ -190,6 +190,11 @@
 
   <div class="grid_buttons2">
 
+    <div id='keyselector'>
+      <p class='p_inline'>Key</p>
+      <select name="Key" id="keyselect" aria-label="Key"></select>
+    </div>
+
     <div id='synthie'>
       <div id='synthmode'> </div>
       <p class='p_inline'>Synth Mode</p>
@@ -365,8 +370,9 @@
   <div id='howtoText' class='wrappertext'>
     <h2>How to use</h2>
     <h3>Chords can be played by clicking on any chord button in the upper section.</h3>
-    <h3>All Modal Interchange Chords of the root 'C' are displayed on the upper left site of the page,
-      while the chords on the right side are other groups of chords related to C Ionian, e.g. secondary dominants, augmented and diminished chords.</h3>
+    <h3>All Modal Interchange Chords of the root '<span id="infoRoot">C</span>' are displayed on the upper left site of the page,
+      while the chords on the right side are other groups of chords related to <span id="infoKeyIonianHowto">C Ionian</span>, e.g. secondary dominants, augmented and diminished chords.</h3>
+    <h3>Use the Key selector to transpose the whole page, the chords already placed in the progression and the playback to another key.</h3>
     <h3>Drag chords on marked frames on the bottom left side of the page and create a chord progression.</h3>
     <h3>Press 'space' to start and stop the loop. Press 'c' to remove all the chords. 
         Drag chords from the chord progression to the trash can to remove individual chords.
@@ -382,9 +388,9 @@
     <h2>What are Modal Interchange Chords?</h2>
     <h3>Modal Interchange Chords, also called Borrowed Chords, are chords that are deduced from church modes with the same root as the initial key.</h3>
     <h3>They can be used to increase the tension of chord progressions and make them more interesting.</h3>
-    <h3>E.g., you have the following common chord progression in C Ionian: CMaj7 Amin7 Fmaj7 G7. By swapping FMaj7 with AbMaj7 from Aeolian and G7 with Bb7 from Aeolian, 
+    <h3>E.g., you have the following common chord progression in <span id="infoKeyIonianWhat">C Ionian</span>: <span id="infoProgression">CMaj7 Amin7 FMaj7 G7</span>. By swapping <span id="infoIV">FMaj7</span> with <span id="infoBVI">AbMaj7</span> from Aeolian and <span id="infoV">G7</span> with <span id="infoBVII">Bb7</span> from Aeolian, 
         the progression can be made more interesting.</h3>
-    <h3>Also, secondary dominants that lead to chords of the C Major scale or symmetric chords like augmented and diminished chords can be used to increase the tension of the chord progression</h3>
+    <h3>Also, secondary dominants that lead to chords of the <span id="infoKeyMajor">C Major</span> scale or symmetric chords like augmented and diminished chords can be used to increase the tension of the chord progression</h3>
   </div>
 
   <div id='aboutText' class='wrappertext invisible'>
@@ -419,6 +425,7 @@
 <script crossorigin src="arrays.js"></script>
 <script crossorigin src="text.js"></script>
 <script crossorigin src="chords.js"></script>
+<script crossorigin src="harmony.js"></script>
 <script crossorigin src="controls.js"></script>
 <script crossorigin src="dragandDrop.js"></script>
 <script crossorigin src="toSeq.js"></script>

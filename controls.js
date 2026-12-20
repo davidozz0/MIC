@@ -65,6 +65,7 @@ function clear() {
         loopArray[i].className = '';
         loopArray[i].setAttribute('draggable', false);
         loopArray[i].textContent = '';
+        delete loopArray[i].dataset.chordId;
         if(i<loopvar) {
             loopArray[i].classList.add('empty');
             loopArray[i].classList.remove('blocked');
@@ -105,6 +106,7 @@ function calcFrames() {
             loopArray[i].className = '';
             loopArray[i].setAttribute('draggable', false);
             loopArray[i].textContent = '';
+            delete loopArray[i].dataset.chordId;
 
             loopArray[i].classList.add('blocked');
         } 

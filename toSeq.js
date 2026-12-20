@@ -7,20 +7,14 @@ gridChords2.addEventListener('click', playTheChord);
 
 //plays chord by clicking once
 function playTheChord(e) {
-    let chordText = e.target.textContent;
+    if(e.target === e.currentTarget) return;
 
-    //special chord naming
-    if(chordText == "F#m7b5") chordText = "Fsm7b5";
-    if(chordText == "C°") chordText = "Cdim";
-    if(chordText == "F°") chordText = "Fdim";
-    if(chordText == "G°") chordText = "Gdim";
+    const chordEl = e.target.closest('.chords');
+    if(!chordEl || !e.currentTarget.contains(chordEl)) return;
 
-  if(e.target !== e.currentTarget) {
+    const notes = getChordNotes(chordEl.textContent);
+    if(!notes) return;
 
-    let containsActivated = synthmode.classList.contains('activated');
-    if(containsActivated) synth.triggerAttackRelease(eval(chordText), 1) 
-    else  sampler.triggerAttackRelease(eval(chordText), 1)
-  }
+    if(synthmode.classList.contains('activated')) synth.triggerAttackRelease(notes, 1);
+    else sampler.triggerAttackRelease(notes, 1);
 }
-
-

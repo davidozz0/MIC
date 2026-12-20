@@ -87,15 +87,14 @@ function sequencer(chordName, time) {
     let singleBassBox = cBoxBass.querySelector(`div:nth-child(${pace%plays +1})`);
 
 
-    if(singleChordBox.classList.contains('activated')){ playPiano(chordName); }
+    if(singleChordBox.classList.contains('activated')){ playPiano(chordName, time); }
 
     if(singleBassBox.classList.contains('activated')){
-
-        if(chordName == "F#m7b5") chordName = "Fsm7b5";
-        if(chordName != '') {
+        const notes = getChordNotes(chordName);
+        if(notes) {
             let containsActivated = synthmode.classList.contains('activated');
-             if(containsActivated) synth.triggerAttackRelease(eval(chordName)[0], '8n', time) ;
-            else  sampler.triggerAttackRelease(eval(chordName)[0], '8n', time);
+            if(containsActivated) synth.triggerAttackRelease(notes[0], '8n', time);
+            else sampler.triggerAttackRelease(notes[0], '8n', time);
         }
     }
 
@@ -129,26 +128,29 @@ function repeat(time) {
 
 
     if(arpmode.classList.contains('activated')) {
-        let rootNr = findRoot(chordName);
+        const chordInfo = getChordInfo(chordName);
 
-        let selArpType = arpTypeId.options[arpTypeId.selectedIndex].text;
-        
-        switch (selArpType) {
-          case "Triad Up": note = arpie3.up[pace % arpie3.up.length]; break;
-          case "Triad Down": note = arpie3.down[pace % arpie3.down.length]; break;
-          case "Triad Double Up": note = arpie3.doubleup[pace % arpie3.doubleup.length]; break;
-          case "Triad Double Down": note = arpie3.doubledown[pace % arpie3.doubledown.length]; break;
-          case "Triad Up Down": note = arpie3.updown[pace % arpie3.updown.length]; break;
-          case "Triad Down Up": note = arpie3.downup[pace % arpie3.downup.length]; break;
-          case "Seventh Up": note = arpie4.up[pace % arpie4.up.length]; break;
-          case "Seventh Down": note = arpie4.down[pace % arpie4.down.length]; break;
-          case "Seventh Double Up": note = arpie4.doubleup[pace % arpie4.doubleup.length]; break;
-          case "Seventh Double Down": note = arpie4.doubledown[pace % arpie4.doubledown.length]; break;
-          case "Seventh Up Down": note = arpie4.updown[pace % arpie4.updown.length]; break;
-          case "Seventh Down Up": note = arpie4.downup[pace % arpie4.downup.length]; break;
-          case "Seventh Various": note = arpie4.various[pace % arpie4.various.length]; break;
+        if(chordInfo) {
+            let note;
+            let selArpType = arpTypeId.options[arpTypeId.selectedIndex].text;
+
+            switch (selArpType) {
+              case "Triad Up": note = arpie3.up[pace % arpie3.up.length]; break;
+              case "Triad Down": note = arpie3.down[pace % arpie3.down.length]; break;
+              case "Triad Double Up": note = arpie3.doubleup[pace % arpie3.doubleup.length]; break;
+              case "Triad Double Down": note = arpie3.doubledown[pace % arpie3.doubledown.length]; break;
+              case "Triad Up Down": note = arpie3.updown[pace % arpie3.updown.length]; break;
+              case "Triad Down Up": note = arpie3.downup[pace % arpie3.downup.length]; break;
+              case "Seventh Up": note = arpie4.up[pace % arpie4.up.length]; break;
+              case "Seventh Down": note = arpie4.down[pace % arpie4.down.length]; break;
+              case "Seventh Double Up": note = arpie4.doubleup[pace % arpie4.doubleup.length]; break;
+              case "Seventh Double Down": note = arpie4.doubledown[pace % arpie4.doubledown.length]; break;
+              case "Seventh Up Down": note = arpie4.updown[pace % arpie4.updown.length]; break;
+              case "Seventh Down Up": note = arpie4.downup[pace % arpie4.downup.length]; break;
+              case "Seventh Various": note = arpie4.various[pace % arpie4.various.length]; break;
+            }
+            playArp(chordInfo, note, synth, time);
         }
-        playArp(chordName, note, rootNr, synth, time);
 
     } else {
         //sequencer: chords, bass, kick, snare

@@ -16,8 +16,12 @@ select {
     appearance: none;
 }
 
-#stype, #arptype {
+#stype, #arptype, #keyselect {
     font-family: 'Kodchasan', sans-serif;
+}
+
+#keyselect {
+    width: 90px;
 }
 
 body {

@@ -1,83 +1,27 @@
 const plays = 16;
 let pace = 0;
 let position = 0;
-let chordLen = document.querySelectorAll("#cadence li").length;
 
-function updateStep() {
-  step = stepId.value;
-}
-
-
-//finding the root of a chord
-function findRoot(inp) {
-
-    //find root note of chord------------------------
-    if(inp.includes("C")) var root = 12;
-    else if(inp.includes("Db")) var root = 13;
-    else if(inp.includes("D") && !inp.includes("Db")) var root = 14;
-    else if(inp.includes("Eb")) var root = 15;
-    else if(inp.includes("E") && !inp.includes("Eb")) var root = 16;
-    else if(inp.includes("F") && !inp.includes("F#")) var root = 17;
-    else if(inp.includes("F#")) var root = 18;
-    else if(inp.includes("Gb")) var root = 18;
-    else if(inp.includes("G") && !inp.includes("Gb")) var root = 7;
-    else if(inp.includes("Ab")) var root = 8;
-    else if(inp.includes("A") && !inp.includes("Ab")) var root = 9;
-    else if(inp.includes("Bb")) var root = 10;
-    else if(inp.includes("B") && !inp.includes("Bb")) var root = 11;
-
-    root = root + 12;
-    return root;
-}
-
+// intervals (in semitones from the chord root) for each chord quality
+const ARP_INTERVALS = {
+  maj7: [0, 4, 7, 11],
+  dom7: [0, 4, 7, 10],
+  min7: [0, 3, 7, 10],
+  m7b5: [0, 3, 6, 10],
+  aug:  [0, 4, 8, 12],
+  dim7: [0, 3, 6, 9]
+};
 
 //play the arpeggiator-----------------------------
-function playArp(chordName, note, root, synth, time) {
-  if(chordName.includes("Maj")) {
-    if(note == 0) synth.triggerAttackRelease(stream[root], '8n', time);
-    if(note == 1) synth.triggerAttackRelease(stream[root + 4], '8n', time);
-    if(note == 2) synth.triggerAttackRelease(stream[root + 7], '8n', time);
-    if(note == 3) synth.triggerAttackRelease(stream[root + 11], '8n', time);
-  }
-  else if(chordName.includes("min")) {
-    if(note == 0) synth.triggerAttackRelease(stream[root], '8n', time);
-    if(note == 1)synth.triggerAttackRelease(stream[root + 3], '8n', time);
-    if(note == 2) synth.triggerAttackRelease(stream[root + 7], '8n', time);
-    if(note == 3) synth.triggerAttackRelease(stream[root + 10], '8n', time);
-  }
-  else if(chordName.includes("b5")) {
-    if(note == 0) synth.triggerAttackRelease(stream[root], '8n', time);
-    if(note == 1) synth.triggerAttackRelease(stream[root + 3], '8n', time);
-    if(note == 2) synth.triggerAttackRelease(stream[root + 6], '8n', time);
-    if(note == 3) synth.triggerAttackRelease(stream[root + 10], '8n', time);
-  }
-  else if(chordName.includes("aug")) {
-    if(note == 0) synth.triggerAttackRelease(stream[root], '8n', time);
-    if(note == 1) synth.triggerAttackRelease(stream[root + 4], '8n', time);
-    if(note == 2) synth.triggerAttackRelease(stream[root + 8], '8n', time);
-    if(note == 3) synth.triggerAttackRelease(stream[root + 12], '8n', time);
-  }
-  else if(chordName.includes("°")) {
-    if(note == 0) synth.triggerAttackRelease(stream[root], '8n', time);
-    if(note == 1) synth.triggerAttackRelease(stream[root + 3], '8n', time);
-    if(note == 2) synth.triggerAttackRelease(stream[root + 6], '8n', time);
-    if(note == 3) synth.triggerAttackRelease(stream[root + 9], '8n', time);
-  }
-  else { //seventh chord
-    if(note == 0) synth.triggerAttackRelease(stream[root], '8n', time);
-    if(note == 1) synth.triggerAttackRelease(stream[root + 4], '8n', time);
-    if(note == 2) synth.triggerAttackRelease(stream[root + 7], '8n', time);
-    if(note == 3) synth.triggerAttackRelease(stream[root + 10], '8n', time);
-  }
-}
+function playArp(chordInfo, note, synth, time) {
+  const intervals = ARP_INTERVALS[chordInfo.quality] || ARP_INTERVALS.dom7;
 
-//play the bass note--------------------------------
-function playBass(root, synth, time) {
-  let bnote = bassnote[pace % bassnote.length];
+  // keep the register used by the original C-based version:
+  // roots C..F# sit in octave 4, roots G..B in octave 3
+  const rootIndex = (chordInfo.rootPc <= 6 ? 24 : 12) + chordInfo.rootPc;
+  const noteName = stream[rootIndex + intervals[note]];
 
-  if(bnote == 0) {
-    sampler.triggerAttackRelease(stream[root-12], '8n', time);
-  }
+  if(noteName) synth.triggerAttackRelease(noteName, '8n', time);
 }
 
 
@@ -131,19 +75,13 @@ arpmode.addEventListener('click', (e) => {
 })
 
 
-function playPiano(chordName) {
-
-  if(chordName == "F#m7b5") chordName = "Fsm7b5";
-  if(chordName == "C°") chordName = "Cdim";
-  if(chordName == "F°") chordName = "Fdim";
-  if(chordName == "G°") chordName = "Gdim";
+function playPiano(chordName, time) {
+  const notes = getChordNotes(chordName);
+  if(!notes) return;
 
   let containsActivated = synthmode.classList.contains('activated');
-  if(chordName != '') {
-    if(containsActivated) synth.triggerAttackRelease(eval(chordName), '4n') ;
-    else if(containsActivated == false) sampler.triggerAttackRelease(eval(chordName), '4n');
-  }
-
+  if(containsActivated) synth.triggerAttackRelease(notes, '4n', time);
+  else sampler.triggerAttackRelease(notes, '4n', time);
 }
 
 

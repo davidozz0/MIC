@@ -4,131 +4,118 @@ let rightChordParentNode = document.querySelector('.grid_chords2');
 let cadenceParentNode = document.querySelector('#cadence');
 let trashcan = document.querySelector('#trashbutton');
 
+// chord element currently being dragged (palettes or cadence)
+let draggedChordEl = null;
 
-//Drag and Drop EventListeners 
+//Drag and Drop EventListeners
 
-//Drag from left chords
-leftChordParentNode.addEventListener('dragstart', function outerListenerChord(e) {
+//Drag from left / right chords
+function onPaletteDragStart(e) {
+    const source = e.target.closest('.chords');
+    if (!source) return;
+    draggedChordEl = source;
+}
 
-    cadenceParentNode.addEventListener('dragover', function(e) { e.preventDefault() });
-    cadenceParentNode.addEventListener('drop', function dropOnCadence(e2) {
-        if(e2.target.id !== "cadence") {
-            if(e2.target.tagName == 'I') var correctedTarget = e2.target.parentNode;
-            else var correctedTarget = e2.target;
-    
-            if(!correctedTarget.classList.contains('blocked')) {
-                correctedTarget.className = '';
-    
-                // e2.target.id = e.target.id;
-                correctedTarget.textContent = e.target.textContent;
-                correctedTarget.setAttribute('draggable', true);
-    
-                var dragClasses = e.target.classList;
-    
-                for(let i=0; i < dragClasses.length; i++) {
-                    correctedTarget.classList.add(dragClasses[i])
-                }
-            }
-            cadenceParentNode.removeEventListener('drop', dropOnCadence);
+//Drag from cadence (move to another slot or delete)
+function onCadenceDragStart(e) {
+    const source = e.target.closest('.chords');
+    if (!source || !cadenceParentNode.contains(source)) return;
+    draggedChordEl = source;
+    trashcan.className = 'active';
+}
+
+function onCadenceDragOver(e) {
+    e.preventDefault();
+}
+
+function onCadenceDrop(e) {
+    e.preventDefault();
+    if (!draggedChordEl) return;
+
+    const target = e.target.closest('#cadence > div');
+    if (!target || target.classList.contains('blocked')) return;
+
+    const fromCadence = cadenceParentNode.contains(draggedChordEl);
+
+    if (fromCadence) {
+        //move to an empty slot
+        if (target === draggedChordEl || !target.classList.contains('empty')) return;
+
+        target.className = draggedChordEl.className;
+        target.textContent = draggedChordEl.textContent;
+        target.dataset.chordId = draggedChordEl.dataset.chordId;
+        target.setAttribute('draggable', true);
+
+        draggedChordEl.className = '';
+        draggedChordEl.classList.add('empty');
+        draggedChordEl.textContent = '';
+        draggedChordEl.innerHTML = '<i class="add_svg far fa-plus-square"></i>';
+        draggedChordEl.removeAttribute('draggable');
+        delete draggedChordEl.dataset.chordId;
+    } else {
+        //place a chord from the palettes into the slot (overwrite allowed)
+        target.className = '';
+        target.textContent = draggedChordEl.textContent;
+        target.dataset.chordId = draggedChordEl.id;
+        target.setAttribute('draggable', true);
+
+        const dragClasses = draggedChordEl.classList;
+        for (let i = 0; i < dragClasses.length; i++) {
+            target.classList.add(dragClasses[i]);
         }
+    }
+}
 
+function onTrashDragOver(e) {
+    e.preventDefault();
+}
 
-    });
-});
+function onTrashDrop(e) {
+    e.preventDefault();
+    if (!draggedChordEl) return;
 
-//Drag from right chords
-rightChordParentNode.addEventListener('dragstart', function outerListenerChord(e) {
-    
-    cadenceParentNode.addEventListener('dragover', function(e) { e.preventDefault() });
-    cadenceParentNode.addEventListener('drop', function dropOnCadence(e2) {
-        if(e2.target.id !== "cadence") {
-            if(e2.target.tagName == 'I') var correctedTarget = e2.target.parentNode;
-            else var correctedTarget = e2.target;
-    
-            if(!correctedTarget.classList.contains('blocked')) {
-                correctedTarget.className = '';
-    
-                // e2.target.id = e.target.id;
-                correctedTarget.textContent = e.target.textContent;
-                correctedTarget.setAttribute('draggable', true);
-    
-                var dragClasses = e.target.classList;
-    
-                for(let i=0; i < dragClasses.length; i++) {
-                    correctedTarget.classList.add(dragClasses[i])
-                }
-            }
-            cadenceParentNode.removeEventListener('drop', dropOnCadence);
-        }
+    const slot = draggedChordEl.closest('#cadence > div');
+    if (!slot) return;
 
-    });
-});
+    slot.className = '';
+    slot.classList.add('empty');
+    slot.textContent = '';
+    slot.innerHTML = '<i class="add_svg far fa-plus-square"></i>';
+    slot.removeAttribute('draggable');
+    delete slot.dataset.chordId;
+}
 
-//from cadence---------------------------
+function onDragEnd() {
+    trashcan.className = '';
+    draggedChordEl = null;
+}
 
-//move and swap
-cadenceParentNode.addEventListener('dragstart', function(e) {
-    document.querySelector('#trashbutton').className = 'active';
+leftChordParentNode.addEventListener('dragstart', onPaletteDragStart);
+rightChordParentNode.addEventListener('dragstart', onPaletteDragStart);
+cadenceParentNode.addEventListener('dragstart', onCadenceDragStart);
+cadenceParentNode.addEventListener('dragover', onCadenceDragOver);
+cadenceParentNode.addEventListener('drop', onCadenceDrop);
+trashcan.addEventListener('dragover', onTrashDragOver);
+trashcan.addEventListener('drop', onTrashDrop);
+document.addEventListener('dragend', onDragEnd);
 
-    cadenceParentNode.addEventListener('dragover', function(e) { e.preventDefault() });
-    cadenceParentNode.addEventListener('drop', function dropOnCadence(e2) {
-        document.querySelector('#trashbutton').className = '';
-
-        if(!e2.target.classList.contains('blocked')) {
-            if(e2.target.classList.contains('empty')) {
-                e2.target.classList = e.target.classList;
-                e2.target.textContent = e.target.textContent;
-                e2.target.setAttribute('draggable', true);
-
-                e.target.className = '';
-                e.target.classList.add('empty');
-                e.target.textContent = '';
-                e.target.innerHTML = '<i class="add_svg far fa-plus-square"></i>';
-                e.target.removeAttribute('draggable');
-            } 
-        }
-        cadenceParentNode.removeEventListener('drop', dropOnCadence);
-
-    });
-});
-
-//remove from cadence
-cadenceParentNode.addEventListener('dragstart', function(e) {
-    document.querySelector('#trashbutton').className = 'active';
-
-    trashcan.addEventListener('dragover', function(e2) { e2.preventDefault() });
-    trashcan.addEventListener('drop', function dropOnTrashCan(e2) {
-        document.querySelector('#trashbutton').className = '';
-
-        e.target.className = '';
-        e.target.classList.add('empty');
-        e.target.textContent = '';
-        e.target.innerHTML = '<i class="add_svg far fa-plus-square"></i>';
-        e.target.removeAttribute('draggable');
-
-    trashcan.removeEventListener('drop', dropOnTrashCan);
-    });
-});
-
-
-
-// function addElement(e) { 
+// function addElement(e) {
 
     // if(e.target !== e.currentTarget) {
     //   var chordlist = document.getElementById("cadence");
-  
-    //   if(chordlist.childElementCount < 8){  
+
+    //   if(chordlist.childElementCount < 8){
     //     var clickedItem = e.target;
-    //     var elem = document.createElement("li"); 
-        
+    //     var elem = document.createElement("li");
+
     //     //giving attrs and so on
     //     const allClasses = clickedItem.classList;
     //     console.log(allClasses)
     //     elem.classList.add(allClasses[0], allClasses[1]);
-  
+
     //     elem.textContent = clickedItem.textContent;
     //     elem.setAttribute('draggable', 'true');
-  
+
     //     //where to append
     //     chordlist.appendChild(elem);
     //   }
@@ -136,5 +123,3 @@ cadenceParentNode.addEventListener('dragstart', function(e) {
     // e.preventDefault();
 
 //   }
-
-
