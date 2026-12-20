@@ -8,18 +8,31 @@
 // ---------------------------------------------------------------------------
 
 const KEYS = [
-  { name: 'C',  tonicPc: 0,  letter: 0, preferFlat: false },
-  { name: 'Db', tonicPc: 1,  letter: 1, preferFlat: true  },
-  { name: 'D',  tonicPc: 2,  letter: 1, preferFlat: false },
-  { name: 'Eb', tonicPc: 3,  letter: 2, preferFlat: true  },
-  { name: 'E',  tonicPc: 4,  letter: 2, preferFlat: false },
-  { name: 'F',  tonicPc: 5,  letter: 3, preferFlat: true  },
-  { name: 'F#', tonicPc: 6,  letter: 3, preferFlat: false },
-  { name: 'G',  tonicPc: 7,  letter: 4, preferFlat: false },
-  { name: 'Ab', tonicPc: 8,  letter: 5, preferFlat: true  },
-  { name: 'A',  tonicPc: 9,  letter: 5, preferFlat: false },
-  { name: 'Bb', tonicPc: 10, letter: 6, preferFlat: true  },
-  { name: 'B',  tonicPc: 11, letter: 6, preferFlat: false }
+  // major keys (existing, unchanged)
+  { name: 'C',   tonicPc: 0,  letter: 0, preferFlat: false, mode: 'major' },
+  { name: 'Cm',  tonicPc: 0,  letter: 0, preferFlat: true,  mode: 'minor' },
+  { name: 'Db',  tonicPc: 1,  letter: 1, preferFlat: true,  mode: 'major' },
+  { name: 'C#m', tonicPc: 1,  letter: 0, preferFlat: false, mode: 'minor' },
+  { name: 'D',   tonicPc: 2,  letter: 1, preferFlat: false, mode: 'major' },
+  { name: 'Dm',  tonicPc: 2,  letter: 1, preferFlat: true,  mode: 'minor' },
+  { name: 'Eb',  tonicPc: 3,  letter: 2, preferFlat: true,  mode: 'major' },
+  { name: 'Ebm', tonicPc: 3,  letter: 2, preferFlat: true,  mode: 'minor' },
+  { name: 'E',   tonicPc: 4,  letter: 2, preferFlat: false, mode: 'major' },
+  { name: 'Em',  tonicPc: 4,  letter: 2, preferFlat: false, mode: 'minor' },
+  { name: 'F',   tonicPc: 5,  letter: 3, preferFlat: true,  mode: 'major' },
+  { name: 'Fm',  tonicPc: 5,  letter: 3, preferFlat: true,  mode: 'minor' },
+  { name: 'F#',  tonicPc: 6,  letter: 3, preferFlat: false, mode: 'major' },
+  { name: 'F#m', tonicPc: 6,  letter: 3, preferFlat: false, mode: 'minor' },
+  { name: 'G',   tonicPc: 7,  letter: 4, preferFlat: false, mode: 'major' },
+  { name: 'Gm',  tonicPc: 7,  letter: 4, preferFlat: true,  mode: 'minor' },
+  { name: 'Ab',  tonicPc: 8,  letter: 5, preferFlat: true,  mode: 'major' },
+  { name: 'G#m', tonicPc: 8,  letter: 4, preferFlat: false, mode: 'minor' },
+  { name: 'A',   tonicPc: 9,  letter: 5, preferFlat: false, mode: 'major' },
+  { name: 'Am',  tonicPc: 9,  letter: 5, preferFlat: false, mode: 'minor' },
+  { name: 'Bb',  tonicPc: 10, letter: 6, preferFlat: true,  mode: 'major' },
+  { name: 'Bbm', tonicPc: 10, letter: 6, preferFlat: true,  mode: 'minor' },
+  { name: 'B',   tonicPc: 11, letter: 6, preferFlat: false, mode: 'major' },
+  { name: 'Bm',  tonicPc: 11, letter: 6, preferFlat: false, mode: 'minor' }
 ];
 
 const MODE_NAMES = ['Lydian', 'Ionian', 'Mixolydian', 'Dorian', 'Aeolian', 'Phrygian', 'Locrian'];
@@ -227,9 +240,10 @@ function updateHarmonyUI(key) {
     if (info) slot.textContent = info.label;
   });
 
-  // mode names (parallel modes of the selected key)
+  // mode names (parallel modes of the selected key root)
+  const modeRoot = key.mode === 'minor' ? key.name.slice(0, -1) : key.name;
   document.querySelectorAll('.grid_modes > div > span').forEach((span, i) => {
-    if (MODE_NAMES[i]) span.textContent = key.name + ' ' + MODE_NAMES[i];
+    if (MODE_NAMES[i]) span.textContent = modeRoot + ' ' + MODE_NAMES[i];
   });
 }
 

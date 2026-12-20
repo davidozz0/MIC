@@ -18,19 +18,59 @@ let flowModeOn = false;
 let flowSelectedCard = null;
 let flowSelectedNode = null;
 
-const FLOW_BASS_DEGREE_ROMANS = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII'];
+const FLOW_MAJOR_SEMITONES = [0, 2, 4, 5, 7, 9, 11];
+const FLOW_SLASH_CHORD_ALIASES = { im: 'i' };
 const FLOW_CARD_SELECTOR = '.grid_chords1 .chords, .grid_chords2 .chords';
 const FLOW_BASS_MIN_MIDI = 36; // C2, lowest key of the visual keyboard
 
+// Active rule set: major keys use FLOW_MAP, minor keys use FLOW_MAP_MINOR
+function flowGetMap() {
+  return (typeof currentKey !== 'undefined' && currentKey.mode === 'minor')
+    ? FLOW_MAP_MINOR
+    : FLOW_MAP;
+}
+
+// Parse a Mugglin bass scale note: "1".."7" optionally preceded by b or #
+// (e.g. minor-key slashes: 2, 4, 5, b3, b6, b7).
+function flowParseBassToken(token) {
+  const match = /^([#b]?)([1-7])$/.exec(String(token));
+  if (!match) return null;
+  const accidental = match[1] === 'b' ? -1 : (match[1] === '#' ? 1 : 0);
+  return { degree: parseInt(match[2], 10), accidental: accidental };
+}
+
+// Spell the real bass note of the token for the given key, e.g. b3 -> Eb in C,
+// b3 -> C in Am, b6 -> Ab in C, 3 -> E in C, b6 -> F in Am.
+function flowSpellBassNote(key, token) {
+  const parsed = flowParseBassToken(token);
+  if (!parsed) return null;
+  const targetPc = (((key.tonicPc + FLOW_MAJOR_SEMITONES[parsed.degree - 1] + parsed.accidental) % 12) + 12) % 12;
+  const letter = (key.letter + parsed.degree - 1) % 7;
+  const naturalPc = NATURAL_PCS[letter];
+  let diff = (targetPc - naturalPc + 12) % 12;
+  if (diff > 6) diff -= 12;
+
+  if (diff === 0) return LETTER_NAMES[letter];
+  if (diff === 1 || diff === -1) {
+    const candidate = LETTER_NAMES[letter] + (diff > 0 ? '#' : 'b');
+    if (candidate === 'E#' || candidate === 'B#' || candidate === 'Cb' || candidate === 'Fb') {
+      return pcNoteName(targetPc, key.preferFlat);
+    }
+    return candidate;
+  }
+  return pcNoteName(targetPc, key.preferFlat);
+}
+
 function flowNodeForCardId(cardId) {
-  for (const nodeKey in FLOW_MAP) {
-    if (FLOW_MAP[nodeKey].cards.indexOf(cardId) !== -1) return nodeKey;
+  const map = flowGetMap();
+  for (const nodeKey in map) {
+    if (map[nodeKey].cards.indexOf(cardId) !== -1) return nodeKey;
   }
   return null;
 }
 
 function flowCardForNode(nodeKey) {
-  const node = FLOW_MAP[nodeKey];
+  const node = flowGetMap()[nodeKey];
   if (!node) return null;
   for (let i = 0; i < node.cards.length; i++) {
     const el = document.getElementById(node.cards[i]);
@@ -40,7 +80,7 @@ function flowCardForNode(nodeKey) {
 }
 
 function flowCardElementsForNode(nodeKey) {
-  const node = FLOW_MAP[nodeKey];
+  const node = flowGetMap()[nodeKey];
   if (!node) return [];
   return node.cards
     .map(cardId => document.getElementById(cardId))
@@ -69,17 +109,19 @@ function flowResolveSlash(slashString) {
   const parts = String(slashString).split('/');
   if (parts.length !== 2) return null;
 
-  const chordNodeKey = parts[0];
-  const bassDegree = parseInt(parts[1], 10);
-  const bassRoman = FLOW_BASS_DEGREE_ROMANS[bassDegree - 1];
+  const rawChordToken = parts[0];
+  const bassToken = parts[1];
+  const chordNodeKey = FLOW_SLASH_CHORD_ALIASES[rawChordToken] || rawChordToken;
 
   const baseCard = flowCardForNode(chordNodeKey);
-  if (!baseCard || !bassRoman) return null;
+  if (!baseCard) return null;
   const baseInfo = getChordInfoById(baseCard.id);
   if (!baseInfo) return null;
 
-  // real bass note of the active key, e.g. degree 3 in C -> E, in D -> F#
-  const bassName = spellRoot(currentKey, bassRoman);
+  // real bass note of the active key/mode, e.g. I/3 in C -> E, in D -> F#,
+  // im/b3 in Cm -> Eb, in Am -> C
+  const bassName = flowSpellBassNote(currentKey, bassToken);
+  if (!bassName) return null;
   const bassPc = PC_BY_NAME[bassName];
   if (bassPc === undefined) return null;
 
@@ -106,7 +148,7 @@ function flowResolveSlash(slashString) {
   const bassNote = bassName + bassOctave;
 
   return {
-    functionLabel: chordNodeKey + '/' + bassDegree,
+    functionLabel: String(slashString),
     chordLabel: baseInfo.label,
     bassName: bassName,
     label: baseInfo.label + '/' + bassName,
@@ -157,7 +199,7 @@ function flowRenderBar() {
     return;
   }
 
-  const node = flowSelectedNode ? FLOW_MAP[flowSelectedNode] : null;
+  const node = flowSelectedNode ? flowGetMap()[flowSelectedNode] : null;
   if (!node) {
     primaryEl.appendChild(flowMakeEmptyPlaceholder('No transitions defined'));
     secondaryEl.appendChild(flowMakeEmptyPlaceholder('—'));
@@ -203,7 +245,7 @@ function flowSelectCard(cardEl) {
   flowSelectedNode = flowNodeForCardId(cardEl.id);
   cardEl.classList.add('flow-selected');
 
-  const node = flowSelectedNode ? FLOW_MAP[flowSelectedNode] : null;
+  const node = flowSelectedNode ? flowGetMap()[flowSelectedNode] : null;
   if (node) {
     (node.primary || []).forEach(destKey => {
       flowCardElementsForNode(destKey).forEach(el => el.classList.add('flow-primary'));
@@ -255,7 +297,10 @@ function flowInit() {
   const keySelect = document.getElementById('keyselect');
   if (keySelect) {
     keySelect.addEventListener('change', () => {
-      if (flowModeOn) flowRenderBar();
+      if (!flowModeOn) return;
+      // active rule set may switch between major and minor: recompute links
+      if (flowSelectedCard) flowSelectCard(flowSelectedCard);
+      else flowRenderBar();
     });
   }
 

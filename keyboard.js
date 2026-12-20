@@ -33,11 +33,13 @@ function buildKeyboard(container, startMidi, endMidi) {
     container.innerHTML = '';
     container.style.setProperty('--white-count', whiteKeys.length);
 
-    whiteKeys.forEach(key => {
+    whiteKeys.forEach((key, index) => {
         const el = document.createElement('div');
         el.className = 'piano-key white';
         el.dataset.note = key.note;
         el.dataset.midi = key.midi;
+        // horizontal center of the key, as a percentage of the keyboard width
+        el.dataset.center = ((index + 0.5) * 100 / whiteKeys.length);
 
         if (key.pc === 0) {
             const label = document.createElement('span');
@@ -54,7 +56,9 @@ function buildKeyboard(container, startMidi, endMidi) {
         el.className = 'piano-key black';
         el.dataset.note = key.note;
         el.dataset.midi = key.midi;
-        el.style.left = ((key.leftWhiteIndex + 1) * 100 / whiteKeys.length) + '%';
+        const center = (key.leftWhiteIndex + 1) * 100 / whiteKeys.length;
+        el.dataset.center = center;
+        el.style.left = center + '%';
         container.appendChild(el);
     });
 }
@@ -80,6 +84,8 @@ function clearKeyboardHighlight() {
     document.querySelectorAll('#piano .piano-key.active').forEach(el => {
         el.classList.remove('active');
     });
+    const labelsEl = document.getElementById('piano-labels');
+    if (labelsEl) labelsEl.innerHTML = '';
     highlightedKeyboardKey = '';
 }
 
@@ -93,14 +99,36 @@ function highlightChordNotes(notes) {
         .filter(midi => midi !== null)
         .sort((a, b) => a - b);
 
+    // note name (without octave) to display on each highlighted key
+    const noteLabelByMidi = {};
+    notes.forEach(note => {
+        const midi = keyboardNoteToMidi(note);
+        if (midi !== null) noteLabelByMidi[midi] = String(note).replace(/-?\d+$/, '');
+    });
+
     const key = midis.join(',');
     if (key === highlightedKeyboardKey) return;
 
     clearKeyboardHighlight();
 
+    const labelsEl = document.getElementById('piano-labels');
+
     midis.forEach(midi => {
         const keyEl = document.querySelector(`#piano .piano-key[data-midi="${midi}"]`);
-        if (keyEl) keyEl.classList.add('active');
+        if (!keyEl) return;
+
+        keyEl.classList.add('active');
+
+        // note name in the strip above the keyboard, horizontally aligned
+        // with the center of the highlighted key
+        if (labelsEl) {
+            const label = document.createElement('span');
+            label.className = 'key-active-label';
+            label.textContent = noteLabelByMidi[midi] || '';
+            label.dataset.midi = midi;
+            label.style.left = keyEl.dataset.center + '%';
+            labelsEl.appendChild(label);
+        }
     });
 
     highlightedKeyboardKey = key;

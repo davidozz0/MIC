@@ -1,8 +1,12 @@
 // ---------------------------------------------------------------------------
-// flowMap.js - static harmonic transition graph ("Flow Mode")
+// flowMap.js - static harmonic transition graphs ("Flow Mode")
 //
-// One deduplicated node per harmonic function; the graph is written only with
-// roman numerals / functions and works for all 12 keys of the key selector.
+// Two separate rule sets:
+//   FLOW_MAP       : major keys (GenericMap)  - already verified, unchanged
+//   FLOW_MAP_MINOR : minor keys (GenericMapMinor)
+//
+// One deduplicated node per harmonic function; graphs are written only with
+// roman numerals / functions and work for every key of the key selector.
 //
 // Node fields:
 //   cards            : existing card ids in index.html representing this node
@@ -135,6 +139,113 @@ const FLOW_MAP = {
     cards: ["bVII7"],
     primary: ["I"],
     secondary: ["IV"],
+    slashSuggestions: []
+  }
+};
+
+// ---------------------------------------------------------------------------
+// Minor keys - based on Mugglin "A Progression Map for Minor Keys" (GenericMapMinor)
+//
+// Mugglin minor functions are aligned to the existing MIC harmonic keys/cards
+// (exact degree + quality/modal row); a card appears in one node only.
+// Mugglin OCR / extension circles not represented exactly in MIC
+// (#iv°7, iii°7, bIII+ aug on bIII, bviim7b5, Vm7b5 etc.) are discarded.
+//
+// X/Y slash notation follows Mugglin: chord function X over scale note Y of
+// the minor key (Y may be 1..7, b3, b6, b7, ...). Bass notes are resolved at
+// runtime from the active key, never hardcoded here.
+// ---------------------------------------------------------------------------
+
+const FLOW_MAP_MINOR = {
+  // minor tonic (im)
+  "i": {
+    cards: ["im7"],
+    primary: ["ivm", "V", "bVI"],
+    secondary: ["ii°", "bVI7", "bVII7"],
+    slashSuggestions: ["im/5", "im/b3"]
+  },
+  // pre-dominant ii° (iidim7 = ii m7b5 / Aeolian row)
+  "ii°": {
+    cards: ["iidim7"],
+    primary: ["V"],
+    secondary: ["i"],
+    slashSuggestions: ["vii°/2"]
+  },
+  // leading-tone vii° (viidim7 = VII m7b5)
+  "vii°": {
+    cards: ["viidim7"],
+    primary: ["i"],
+    secondary: ["V"],
+    slashSuggestions: []
+  },
+  // minor subdominant ivm
+  "ivm": {
+    cards: ["ivm7"],
+    primary: ["V"],
+    secondary: ["i", "bVII7"],
+    slashSuggestions: ["ivm/b6", "ivm/1"]
+  },
+  // Neapolitan bII
+  "bII": {
+    cards: ["bIIM7"],
+    primary: ["V"],
+    secondary: ["i"],
+    slashSuggestions: ["bII/4"]
+  },
+  // dominant V (V7)
+  "V": {
+    cards: ["V7"],
+    primary: ["i"],
+    secondary: ["bVI", "ivm"],
+    slashSuggestions: ["V/1"]
+  },
+  // borrowed submediant bVI
+  "bVI": {
+    cards: ["bVIM7"],
+    primary: ["ivm", "ii°"],
+    secondary: ["V", "bVII7"],
+    slashSuggestions: []
+  },
+  // backdoor dominant bVII7 (Mugglin bVII 9)
+  "bVII7": {
+    cards: ["bVII7"],
+    primary: ["i"],
+    secondary: [],
+    slashSuggestions: []
+  },
+  // augmented-sixth / bVI7 (Mugglin bVI7 = bVI aug6)
+  "bVI7": {
+    cards: ["bVI7"],
+    primary: ["i"],
+    secondary: ["V"],
+    slashSuggestions: []
+  },
+  // secondary dominant of bVI (Mugglin bIII 7,9,b9)
+  "bIII7": {
+    cards: ["bIII7"],
+    primary: ["bVI"],
+    secondary: ["ivm"],
+    slashSuggestions: []
+  },
+  // secondary dominant of ivm (Mugglin I 7,b9)
+  "V7/iv": {
+    cards: ["I7", "I7sec"],
+    primary: ["ivm"],
+    secondary: ["bII"],
+    slashSuggestions: []
+  },
+  // secondary dominant of V (Mugglin II 7,b9)
+  "V7/V": {
+    cards: ["II7", "II7sec"],
+    primary: ["V"],
+    secondary: [],
+    slashSuggestions: []
+  },
+  // half-diminished passing chord leading to V7/V (Mugglin vim7b5)
+  "vim7b5": {
+    cards: ["vidim7"],
+    primary: ["V7/V"],
+    secondary: [],
     slashSuggestions: []
   }
 };

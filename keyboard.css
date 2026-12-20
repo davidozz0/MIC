@@ -5,13 +5,32 @@
     flex-direction: column;
 }
 
+/* keyboard + note-name strip above it */
+.piano-area {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+#piano-labels {
+    position: relative;
+    width: 100%;
+    height: 24px;
+    margin: 15px 0 4px 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
 #piano {
     position: relative;
     display: flex;
     align-items: stretch;
     width: 100%;
     height: 266px;
-    margin-top: 15px;
+    margin-top: 0;
     padding: 0;
     box-sizing: border-box;
     --white-count: 29;
@@ -64,6 +83,22 @@
 
 #piano .white.active .key-label {
     color: #7a3d00;
+}
+
+/* note names shown in the strip above the keyboard, aligned with the keys */
+#piano-labels .key-active-label {
+    position: absolute;
+    bottom: 0;
+    transform: translateX(-50%);
+    margin: 0;
+    padding: 0;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 700;
+    line-height: 1;
+    color: #151515;
+    white-space: nowrap;
+    pointer-events: none;
 }
 
 #piano .key-label {
